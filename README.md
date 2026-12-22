@@ -11,7 +11,6 @@ ranking and the eval scores move. It never changes the project.
 
 | | |
 |---|---|
-| [Run](#run) | first start, Mac app |
 | [The four tabs](#the-four-tabs) | what each shows and how to read it |
 | [A worked example](#a-worked-example) | the question that prompted this app |
 | [Settings](#settings) | which are docqa's and which are experiments |
@@ -37,14 +36,6 @@ embedding server (Ollama, with the model the index was built with). Each
 question's embedding is saved, so it is fetched once. With the server off,
 saved questions still work in full and new ones fall back to keyword search,
 with a notice.
-
-### Build a Mac app
-
-    bash scripts/bundle-macos.sh             # builds target/release/bundle/Retrieval Inspector.app
-    bash scripts/bundle-macos.sh --install   # also copies it into /Applications
-
-Same script as Runboard and Ollama Dash, including `--release` for signing.
-An app opened from Finder does not see variables set in your shell.
 
 ## The four tabs
 
