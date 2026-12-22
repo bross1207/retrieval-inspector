@@ -324,6 +324,15 @@ impl InspectorApp {
         self.computed_for = None;
     }
 
+    /// The passage picked in the tables and the map, if any.
+    pub fn selected(&self) -> Option<usize> {
+        self.selected
+    }
+
+    pub fn clear_selection(&mut self) {
+        self.selected = None;
+    }
+
     pub fn select(&mut self, chunk: usize) {
         self.selected = Some(chunk);
     }
@@ -627,6 +636,20 @@ impl InspectorApp {
 }
 
 /// "file.pdf › 5.2 Temperature limits": a passage named in one line.
+/// For tables whose rows are clickable. Text in egui can normally be
+/// selected with the mouse, which means each piece of text claims the
+/// pointer: a row would only take clicks in the gaps between its words.
+/// This turns text selection off for what is drawn next in `ui`, so the
+/// whole row responds, and returns the setting to hand to
+/// [`text_selection_back`] once the table is drawn.
+pub fn rows_take_the_pointer(ui: &mut egui::Ui) -> bool {
+    std::mem::replace(&mut ui.style_mut().interaction.selectable_labels, false)
+}
+
+pub fn text_selection_back(ui: &mut egui::Ui, before: bool) {
+    ui.style_mut().interaction.selectable_labels = before;
+}
+
 pub fn passage_name(index: &Index, chunk: usize) -> String {
     let c = &index.chunks[chunk];
     let doc = index.doc_of(chunk).short();

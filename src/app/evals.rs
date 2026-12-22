@@ -138,6 +138,7 @@ impl InspectorApp {
         }
         let row_height = ui.text_style_height(&egui::TextStyle::Body) + 6.0;
         let mut open: Option<usize> = None;
+        let selectable = super::rows_take_the_pointer(ui);
         TableBuilder::new(ui)
             .id_salt("eval_cases")
             .striped(true)
@@ -220,6 +221,7 @@ impl InspectorApp {
                     }
                 });
             });
+        super::text_selection_back(ui, selectable);
         let _ = index;
         if let Some(i) = open {
             let case = &self.cases[i];
