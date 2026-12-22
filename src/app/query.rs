@@ -215,6 +215,7 @@ impl InspectorApp {
         // One list of (chunk, score) with a line where the candidates end.
         let list = |ui: &mut egui::Ui, salt: &str, rows: &[(usize, f64)], used: usize, decimals: usize| -> Option<usize> {
             let mut picked = None;
+            let selectable = super::rows_take_the_pointer(ui);
             TableBuilder::new(ui)
                 .id_salt(salt)
                 .striped(true)
@@ -250,6 +251,7 @@ impl InspectorApp {
                         }
                     });
                 });
+            super::text_selection_back(ui, selectable);
             picked
         };
 
@@ -286,6 +288,7 @@ impl InspectorApp {
             let chosen = found.chosen.len();
             ui.label(RichText::new(format!("{} fused · {} handed to the model", found.fused.len(), chosen)).size(11.5).weak())
                 .on_hover_text("Both lists merged. K and V are the passage's rank on each list (– = not on it). ✔ = handed to the model.");
+            let selectable = super::rows_take_the_pointer(ui);
             TableBuilder::new(ui)
                 .id_salt("fused_list")
                 .striped(true)
@@ -343,6 +346,7 @@ impl InspectorApp {
                         }
                     });
                 });
+            super::text_selection_back(ui, selectable);
         });
         if let Some(chunk) = clicked {
             self.actions.push(Action::Select(chunk));

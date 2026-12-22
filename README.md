@@ -9,6 +9,12 @@ It opens the index a `docqa` project builds (`~/AI_PROD/messy_docs_retrieval`)
 and re-runs retrieval itself, so you can change a setting and watch the
 ranking and the eval scores move. It never changes the project.
 
+**[Download for macOS](https://github.com/bross1207/retrieval-inspector/releases/latest)**:
+get `Retrieval-Inspector-<version>.dmg` from the latest release, open it and
+drag the app into Applications.
+
+![The Query tab: one question, with what keyword search ranked, what vector search ranked, and the list after fusion](docs/query.png)
+
 | | |
 |---|---|
 | [The four tabs](#the-four-tabs) | what each shows and how to read it |

@@ -91,6 +91,7 @@ impl InspectorApp {
     fn document_list(&mut self, ui: &mut egui::Ui, index: &Index) {
         let row_height = ui.text_style_height(&egui::TextStyle::Body) + 6.0;
         let mut pick: Option<String> = None;
+        let selectable = super::rows_take_the_pointer(ui);
         TableBuilder::new(ui)
             .id_salt("document_list")
             .striped(true)
@@ -131,6 +132,7 @@ impl InspectorApp {
                     });
                 }
             });
+        super::text_selection_back(ui, selectable);
         if pick.is_some() {
             self.doc_selected = pick;
         }
